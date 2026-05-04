@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cabinet Sami Mokadmi - Avocat spécialisé en droit des affaires et Tech. Levées de fonds, pactes d'associés, optimisation fiscale pour startups.">
+  <title>Sami Mokadmi - Avocat en Droit des Affaires & Tech</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f8fafc;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --bg: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --radius: 0.5rem;
+      --transition: all 0.2s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      padding: 1rem 0;
+    }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .logo span { font-size: 0.8rem; color: var(--text-light); display: block; }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav a { color: var(--text); font-weight: 500; padding: 0.5rem 0; position: relative; }
+    nav a:hover { color: var(--primary); }
+    nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--primary);
+      transition: var(--transition);
+    }
+    nav a:hover::after { width: 100%; }
+    .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      padding: 6rem 0;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; color: var(--text-light); max-width: 800px; margin: 0 auto 2rem; }
+    .hero-buttons { display: flex; justify-content: center; gap: 1rem; }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-secondary:hover { background: var(--primary); color: white; }
+
+    /* Sections */
+    section { padding: 4rem 0; }
+    .section-title { text-align: center; margin-bottom: 3rem; font-size: 2rem; }
+    .section-subtitle { text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--text-light); }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .card-icon { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+    .card h3 { margin-bottom: 1rem; }
+    .card p { color: var(--text-light); margin-bottom: 1.5rem; }
+    .card a { color: var(--primary); font-weight: 600; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .pricing-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+    }
+    .pricing-card.featured { border: 2px solid var(--primary); }
+    .pricing-card h3 { margin-bottom: 0.5rem; }
+    .pricing-card .price { font-size: 2rem; font-weight: 700; color: var(--primary); margin: 1rem 0; }
+    .pricing-card .price span { font-size: 0.9rem; color: var(--text-light); font-weight: 400; }
+    .pricing-card ul { list-style: none; margin: 1.5rem 0; }
+    .pricing-card li { padding: 0.5rem 0; color: var(--text-light); }
+    .pricing-card li::before { content: "✓"; color: #10b981; margin-right: 0.5rem; }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .testimonial-content { font-style: italic; margin-bottom: 1.5rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+    .testimonial-avatar {
+      width: 50px; height: 50px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .testimonial-name { font-weight: 600; }
+    .testimonial-title { font-size: 0.9rem; color: var(--text-light); }
+
+    /* FAQ */
+    .faq-item { margin-bottom: 1rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-question {
+      padding: 1.5rem;
+      background: var(--secondary);
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-answer { padding: 0 1.5rem 1.5rem; display: none; }
+    .faq-item.active .faq-answer { display: block; }
+
+    /* Contact */
+    .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+    .contact-info h3, .contact-form h3 { margin-bottom: 1.5rem; }
+    .contact-details { list-style: none; }
+    .contact-details li { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; color: var(--text-light); }
+    .contact-details i { color: var(--primary); }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.75rem; border: 1px solid var(--border);
+      border-radius: var(--radius); font-size: 1rem;
+    }
+    .form-group textarea { min-height: 120px; }
+    .checkbox-group { display: flex; align-items: center; gap: 0.75rem; }
+    .checkbox-group input { width: auto; }
+    .checkbox-group label { font-weight: normal; color: var(--text-light); }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: white;
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-content { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; margin-bottom: 2rem; }
+    .footer-logo { margin-bottom: 1rem; }
+    .footer-logo .logo-text { font-size: 1.5rem; }
+    .footer-logo .logo-subtitle { font-size: 0.9rem; color: #cbd5e1; }
+    .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .footer-column h4 { margin-bottom: 1rem; }
+    .footer-column ul { list-style: none; }
+    .footer-column li { margin-bottom: 0.5rem; }
+    .footer-column a { color: #cbd5e1; }
+    .footer-column a:hover { color: var(--primary); }
+    .footer-bottom { border-top: 1px solid #334155; padding-top: 1.5rem; text-align: center; font-size: 0.9rem; color: #cbd5e1; }
+
+    /* Blog */
+    .blog-hero { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 6rem 0 4rem; text-align: center; }
+    .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+    .category-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+    }
+    .category-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .category-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+    .article-card { margin-bottom: 2rem; }
+    .article-meta { display: flex; gap: 1.5rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-light); }
+    .article-meta i { margin-right: 0.5rem; color: var(--primary); }
+    .article-excerpt { color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.7; }
+    .read-more { color: var(--primary); font-weight: 600; }
+
+    /* Privacy */
+    .privacy-section { margin-bottom: 3rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+    .privacy-section h2 { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .privacy-section h2 i { color: var(--primary); }
+    .privacy-subsection { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .privacy-subsection h3 { margin-bottom: 1rem; }
+    .privacy-section ul { margin-bottom: 1.5rem; }
+    .privacy-section li { margin-bottom: 0.75rem; color: var(--text-light); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: block; }
+      .main-nav { display: none; }
+      .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 1rem; }
+      .mobile-menu.active { display: block; }
+      .hero-buttons, .contact-content { flex-direction: column; }
+      .contact-content { gap: 2rem; }
+      .footer-content, .footer-links { grid-template-columns: 1fr; }
+      .pricing-grid, .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Sami Mokadmi <span>Avocat en Droit des Affaires & Tech</span></a>
+      <nav>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#expertises">Expertises</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#honoraires">Honoraires</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="mobile-menu">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#expertises">Expertises</a></li>
+        <li><a href="#methode">Méthode</a></li>
+        <li><a href="#honoraires">Honoraires</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="accueil" class="hero">
+    <div class="container">
+      <h1>24 ans d'ingénierie juridique<br>au service de la <span style="color: var(--primary);">Tech</span></h1>
+      <p>Sécuriser vos levées de fonds, structurer vos pactes d'associés et optimiser votre fiscalité — avec la précision d'un ingénieur et l'autorité de 24 ans de pratique.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Réserver un diagnostic <i class="fas fa-arrow-right"></i></a>
+        <a href="#methode" class="btn btn-secondary">Découvrir notre méthodologie <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Le Système -->
+  <section id="systeme" class="system-section">
+    <div class="container">
+      <h2 class="section-title">Trois leviers. Un seul objectif :<br>la croissance de votre entreprise.</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Ingénierie Financière</h3>
+          <p>Structuration de levées de fonds en equity ou dette convertible. Négociation des term sheets, pactes d'actionnaires et clauses de liquidité préférentielle.</p>
+          <a href="#contact">En savoir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Conformité Tech</h3>
+          <p>RGPD, propriété intellectuelle des logiciels, contrats SaaS et licences. Sécurisation juridique de votre stack produit et de vos données stratégiques.</p>
+          <a href="#contact">En savoir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-calculator"></i></div>
+          <h3>Optimisation Fiscale</h3>
+          <p>Schémas BSA/BSPCE, holding patrimoniale, transmission d'entreprise. Chaque structure est conçue pour minimiser la friction fiscale.</p>
+          <a href="#contact">En savoir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expertises Sectorielles -->
+  <section id="expertises">
+    <div class="container">
+      <h2 class="section-title">Une expertise verticale,<br>pas un service généraliste.</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><i class="fas fa-rocket" style="color: var(--primary); margin-right: 0.5rem;"></i>Startups Tech & SaaS</h3>
+          <p>De la création à la série B : structuration juridique, pactes fondateurs, levées de fonds, BSPCE et gouvernance.</p>
+          <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">Levées de fonds</span>
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">BSPCE</span>
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">Term Sheet</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-database" style="color: var(--primary); margin-right: 0.5rem;"></i>Protection des Données & IA</h3>
+          <p>RGPD, IA Act européen, contrats de traitement de données, privacy by design.</p>
+          <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">RGPD</span>
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">IA Act</span>
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">DPA</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-handshake" style="color: var(--primary); margin-right: 0.5rem;"></i>Capital-Risque & M&A</h3>
+          <p>Due diligence juridique, structuration d'acquisitions, négociation des garanties d'actif-passif.</p>
+          <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">Due diligence</span>
+            <span style="background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">M&A</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section id="methode">
+    <div class="container">
+      <h2 class="section-title">Un processus en trois actes,<br>sans improvisation.</h2>
+      <div style="max-width: 900px; margin: 0 auto; position: relative; padding-left: 3rem;">
+        <div style="position: absolute; left: 1.5rem; top: 0; bottom: 0; width: 2px; background: var(--primary);"></div>
+        <div style="position: relative; margin-bottom: 3rem;">
+          <div style="position: absolute; left: -3rem; top: 0; width: 12px; height: 12px; background: var(--primary); border-radius: 50%;"></div>
+          <div style="position: absolute; left: -3.5rem; top: -0.5rem; width: 24px; height: 24px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;">01</div>
+          <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow);">
+            <h3>Audit</h3>
+            <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">1 à 2 semaines</p>
+            <p>Analyse complète de votre situation juridique, fiscale et capitalistique. Identification des risques latents et des opportunités non exploitées.</p>
+          </div>
+        </div>
+        <div style="position: relative; margin-bottom: 3rem;">
+          <div style="position: absolute; left: -3rem; top: 0; width: 12px; height: 12px; background: var(--primary); border-radius: 50%;"></div>
+          <div style="position: absolute; left: -3.5rem; top: -0.5rem; width: 24px; height: 24px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;">02</div>
+          <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow);">
+            <h3>Structuration</h3>
+            <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">2–3 semaines</p>
+            <p>Élaboration de la feuille de route juridique sur mesure. Choix des véhicules, rédaction des documents fondateurs.</p>
+          </div>
+        </div>
+        <div style="position: relative;">
+          <div style="position: absolute; left: -3rem; top: 0; width: 12px; height: 12px; background: var(--primary); border-radius: 50%;"></div>
+          <div style="position: absolute; left: -3.5rem; top: -0.5rem; width: 24px; height: 24px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700;">03</div>
+          <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow);">
+            <h3>Exécution</h3>
+            <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">Continu</p>
+            <p>Accompagnement lors des négociations, des signatures et des levées. Vous n'êtes jamais seul face aux investisseurs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honoraires -->
+  <section id="honoraires">
+    <div class="container">
+      <h2 class="section-title">Un cadre clair,<br>dès le premier jour.</h2>
+      <p class="section-subtitle">Chaque mission est encadrée par une convention claire : périmètre, livrables, calendrier et budget.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+        <div style="text-align: center; padding: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+          <div style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-comments"></i></div>
+          <h3>Consultation initiale</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Un premier entretien de 90 minutes pour cartographier votre situation.</p>
+          <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">350 € HT</p>
+          <p style="font-size: 0.9rem; color: var(--text-light);">(imputable sur toute mission)</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+          <div style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-file-contract"></i></div>
+          <h3>Convention d'honoraires</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Périmètre, livrables, calendrier et budget fixés à l'avance.</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+          <div style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-laptop"></i></div>
+          <h3>Suivi numérique</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Accès à un espace client sécurisé pour consulter l'avancement.</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+          <div style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-chart-bar"></i></div>
+          <h3>Clôture & bilan</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Compte-rendu structuré à la fin de chaque mission.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 2rem;">Grille tarifaire indicative</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card featured">
+          <h3>Diagnostic stratégique</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Idéal pour identifier les risques et opportunités</p>
+          <div class="price">350 € HT <span>90 min · imputable</span></div>
+          <ul>
+            <li>Audit juridique et fiscal</li>
+            <li>Identification des risques</li>
+            <li>Feuille de route personnalisée</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="width: 100%;">Réserver maintenant</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Structuration simple</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Pour les startups en early-stage</p>
+          <div class="price">À partir de 3 500 € HT <span>Forfait</span></div>
+          <ul>
+            <li>Pacte d'associés</li>
+            <li>1 levée de fonds (Seed)</li>
+            <li>BSPCE pour 5 salariés</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary" style="width: 100%;">Demander un devis</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Accompagnement levée de fonds</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Seed à Série B</p>
+          <div class="price">Sur devis <span>Forfait ou taux horaire</span></div>
+          <ul>
+            <li>Négociation des term sheets</li>
+            <li>Rédaction des pactes</li>
+            <li>Due diligence juridique</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary" style="width: 100%;">Discuter de mon projet</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Retainer mensuel</h3>
+          <p style="color: var(--text-light); margin-bottom: 1rem;">Conseil continu</p>
+          <div class="price">À partir de 1 800 € HT/mois <span>Volume garanti</span></div>
+          <ul>
+            <li>Accès prioritaire</li>
+            <li>Réunions mensuelles</li>
+            <li>Révisions de contrats illimitées</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary" style="width: 100%;">En savoir plus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Résultats -->
+  <section id="resultats">
+    <div class="container">
+      <h2 class="section-title">Des chiffres,<br>pas des promesses.</h2>
+      <div class="grid">
+        <div style="text-align: center; padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+          <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-euro-sign"></i></div>
+          <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">15M€</div>
+          <p style="color: var(--text-light);">sécurisés en levées de fonds</p>
+        </div>
+        <div style="text-align: center; padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+          <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-percentage"></i></div>
+          <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">22%</div>
+          <p style="color: var(--text-light);">d'optimisation fiscale</p>
+        </div>
+        <div style="text-align: center; padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);">
+          <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-check-circle"></i></div>
+          <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">97%</div>
+          <p style="color: var(--text-light);">de dossiers finalisés</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Études de cas -->
+  <section id="etudes-de-cas">
+    <div class="container">
+      <h2 class="section-title">Des problématiques réelles.<br>Des solutions mesurables.</h2>
+      <p class="section-subtitle">Les cas présentés respectent le secret professionnel.</p>
+
+      <div style="margin-bottom: 2rem;">
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background: var(--secondary); border-bottom: 1px solid var(--border);">
+            <h3 style="margin: 0;">SaaS B2B · Série A</h3>
+            <div style="display: flex; gap: 1.5rem; font-size: 0.9rem; color: var(--text-light);">
+              <span><i class="fas fa-euro-sign" style="margin-right: 0.25rem;"></i>4,2 M€ levés</span>
+              <span><i class="fas fa-calendar" style="margin-right: 0.25rem;"></i>Closing en 3 semaines</span>
+            </div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <div style="margin-bottom: 1.5rem;">
+              <h4 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; color: var(--danger-color);"><i class="fas fa-exclamation-triangle"></i> Problématique</h4>
+              <p style="color: var(--text-light);">Une startup de 12 personnes arrivait en closing de série A avec un cap table désorganisé : trois pactes contradictoires, des BSPCE mal structurés et un investisseur lead qui menaçait de se retirer.</p>
+            </div>
+            <div>
+              <h4 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; color: var(--success-color);"><i class="fas fa-lightbulb"></i> Solution apportée</h4>
+              <p style="color: var(--text-light);">Audit complet en 5 jours ouvrés, restructuration du cap table, fusion des pactes en un document unique, re-négociation des clauses de liquidité avec le lead. Closing finalisé 3 semaines après notre intervention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 2rem;">
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background: var(--secondary); border-bottom: 1px solid var(--border);">
+            <h3 style="margin: 0;">Acquisition · PME Tech</h3>
+            <div style="display: flex; gap: 1.5rem; font-size: 0.9rem; color: var(--text-light);">
+              <span><i class="fas fa-percentage" style="margin-right: 0.25rem;"></i>18% de réduction</span>
+              <span><i class="fas fa-shield-alt" style="margin-right: 0.25rem;"></i>Sécurisation IP</span>
+            </div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <div style="margin-bottom: 1.5rem;">
+              <h4 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; color: var(--danger-color);"><i class="fas fa-exclamation-triangle"></i> Problématique</h4>
+              <p style="color: var(--text-light);">Un groupe industriel souhaitait acquérir une PME éditrice de logiciels. La data room révélait des risques cachés : contrats clients sans clause de cession, propriété intellectuelle incertaine sur le core code.</p>
+            </div>
+            <div>
+              <h4 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; color: var(--success-color);"><i class="fas fa-lightbulb"></i> Solution apportée</h4>
+              <p style="color: var(--text-light);">Due diligence approfondie avec reclassification des risques, renégociation du prix d'acquisition à la baisse de 18%, mise en place d'un earn-out conditionné à la rétention des développeurs clés.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section id="temoignages">
+    <div class="container">
+      <h2 class="section-title">Ce que disent ceux qui ont franchi le pas</h2>
+      <div class="grid">
+        <div class="testimonial-card">
+          <p class="testimonial-content">"En six mois, notre cap table était propre, notre série A sécurisée et nos BSPCE structurés. Ce n'est pas de la prestation juridique, c'est de l'ingénierie de croissance."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <div class="testimonial-name">Jean D.</div>
+              <div class="testimonial-title">Fondateur, Startup SaaS (Série A)</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-content">"J'ai rencontré beaucoup d'avocats d'affaires. Ici, c'est différent — la précision technique est au niveau des meilleurs fonds, et la réactivité est celle d'un co-fondateur."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <div class="testimonial-name">Marie L.</div>
+              <div class="testimonial-title">CEO, Scale-up Tech</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-content">"Notre acquisition par un groupe américain aurait été un enfer sans cet accompagnement. La structuration de la cession nous a permis d'économiser 18% sur la fiscalité de sortie."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <div class="testimonial-name">Pierre M.</div>
+              <div class="testimonial-title">Fondateur, PME Tech (acquise en 2023)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Questions fréquentes</h2>
+      <div style="max-width: 900px; margin: 0 auto;">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span><i class="fas fa-question-circle" style="margin-right: 0.75rem;"></i>Combien coûte un diagnostic stratégique ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Le diagnostic stratégique coûte <strong>350 € HT</strong> pour 90 minutes. Ce montant est <strong>imputable sur toute mission</strong> que vous nous confierez par la suite.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span><i class="fas fa-question-circle" style="margin-right: 0.75rem;"></i>Acceptez-vous les paiements en plusieurs fois ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Oui, nous proposons des facilités de paiement pour les missions importantes. Un acompte de 30% est généralement demandé au démarrage.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span><i class="fas fa-question-circle" style="margin-right: 0.75rem;"></i>Les honoraires sont-ils déductibles ?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Oui, nos honoraires sont <strong>déductibles fiscalement</strong> en tant que frais professionnels pour votre entreprise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="blog-hero">
+    <div class="container">
+      <h2 class="section-title">Blog <span style="color: var(--primary);">Droit des Affaires & Tech</span></h2>
+      <p class="section-subtitle">Des analyses juridiques, des conseils pratiques et des retours d'expérience pour aider les fondateurs et investisseurs.</p>
+      <div class="hero-buttons">
+        <a href="#articles" class="btn btn-primary">Lire les articles <i class="fas fa-arrow-down"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles">
+    <div class="container">
+      <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 2rem;">Derniers articles</h2>
+      <div style="margin-bottom: 2rem;">
+        <div class="article-card card">
+          <div class="article-meta">
+            <span><i class="fas fa-calendar"></i> 15 mai 2026</span>
+            <span><i class="fas fa-tag"></i> Levées de fonds</span>
+            <span><i class="fas fa-clock"></i> 8 min</span>
+          </div>
+          <h3>Comment structurer une levée de fonds en 2026 : le guide complet pour les startups Tech</h3>
+          <p class="article-excerpt">Une levée de fonds est une étape clé pour une startup, mais elle peut vite devenir un casse-tête juridique si elle n'est pas bien préparée. Dans cet article, je vous explique étape par étape comment structurer votre levée de fonds (Seed, Série A, Série B) en évitant les pièges classiques.</p>
+          <a href="#" class="read-more">Lire l'article <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div style="margin-bottom: 2rem;">
+        <div class="article-card card">
+          <div class="article-meta">
+            <span><i class="fas fa-calendar"></i> 8 mai 2026</span>
+            <span><i class="fas fa-tag"></i> Fiscalité</span>
+            <span><i class="fas fa-clock"></i> 6 min</span>
+          </div>
+          <h3>BSPCE vs Stock-options : quel choix pour votre startup en 2026 ?</h3>
+          <p class="article-excerpt">Les BSPCE et les stock-options sont deux outils phares pour motiver vos talents. Mais lequel choisir ? Dans cet article, je compare les avantages et inconvénients de chaque option.</p>
+          <a href="#" class="read-more">Lire l'article <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Politique de confidentialité -->
+  <section id="politique-confidentialite">
+    <div class="container">
+      <div style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 4rem 0; text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;"><i class="fas fa-lock" style="margin-right: 0.5rem;"></i>Politique de Confidentialité</h2>
+        <p style="font-size: 1.1rem; color: var(--text-light); max-width: 800px; margin: 0 auto;">Cette page explique comment le Cabinet Sami Mokadmi collecte, utilise et protège vos données personnelles conformément au RGPD.</p>
+        <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;"><i class="fas fa-calendar" style="margin-right: 0.5rem;"></i>Dernière mise à jour : 4 mai 2026</p>
+      </div>
+
+      <div style="max-width: 900px; margin: 0 auto;">
+        <div class="privacy-section">
+          <h2><i class="fas fa-info-circle" style="margin-right: 0.75rem;"></i>Introduction</h2>
+          <p>Le Cabinet Sami Mokadmi s’engage à protéger la vie privée de ses clients et visiteurs. Cette politique de confidentialité décrit les pratiques du Cabinet en matière de collecte, d’utilisation et de divulgation de vos informations personnelles lorsque vous utilisez notre site web ou nos services.</p>
+        </div>
+
+        <div class="privacy-section">
+          <h2><i class="fas fa-user-shield" style="margin-right: 0.75rem;"></i>Responsable du traitement des données</h2>
+          <p>Le responsable du traitement de vos données personnelles est :</p>
+          <ul>
+            <li><strong>Nom</strong> : Sami Mokadmi</li>
+            <li><strong>Adresse</strong> : [Adresse du cabinet, Paris, France]</li>
+            <li><strong>Email</strong> : <a href="mailto:contact@cabinet-juridique.fr">contact@cabinet-juridique.fr</a></li>
+            <li><strong>SIRET</strong> : 000 000 000 00000</li>
+          </ul>
+        </div>
+
+        <div class="privacy-section">
+          <h2><i class="fas fa-database" style="margin-right: 0.75rem;"></i>Données personnelles collectées</h2>
+          <p>Nous pouvons collecter les types de données personnelles suivants :</p>
+          <div class="privacy-subsection">
+            <h3>1. Données que vous nous fournissez directement</h3>
+            <p>Lorsque vous nous contactez via notre formulaire de contact ou par email, vous pouvez nous fournir :</p>
+            <ul>
+              <li>Votre nom et prénom ;</li>
+              <li>Votre adresse email ;</li>
+              <li>Votre numéro de téléphone ;</li>
+              <li>Le nom de votre entreprise ;</li>
+              <li>Votre message ou demande.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Prenez le contrôle de votre structure juridique</h2>
+      <p class="section-subtitle">Un premier échange de 90 minutes pour cartographier votre situation, identifier les risques et définir les priorités.</p>
+
+      <div class="contact-content">
+        <div class="contact-info">
+          <h3><i class="fas fa-phone" style="margin-right: 0.5rem;"></i>Contactez-moi</h3>
+          <p>Disponible pour discuter de votre projet sous 24h.</p>
+          <ul class="contact-details">
+            <li><i class="fas fa-envelope"></i> contact@cabinet-juridique.fr</li>
+            <li><i class="fas fa-map-marker-alt"></i> Paris & Remote (France, Europe)</li>
+            <li><i class="fas fa-clock"></i> Réponse sous 24h ouvrées</li>
+          </ul>
+          <div class="social-links">
+            <a href="https://linkedin.com/in/samimokadmi" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://twitter.com/samimokadmi" target="_blank"><i class="fab fa-twitter"></i> Twitter</a>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3><i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>Envoyez-moi un message</h3>
+          <form action="https://formspree.io/f/mleznjgo" method="POST">
+            <div class="form-group">
+              <label for="name">Nom *</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="company">Entreprise</label>
+              <input type="text" id="company" name="company">
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="rgpd" name="rgpd" required>
+              <label for="rgpd">J'accepte la <a href="#politique-confidentialite">politique de confidentialité</a> *</label>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer <i class="fas fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <div class="logo">Sami Mokadmi <span>Avocat en Droit des Affaires & Tech</span></div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Liens rapides</h4>
+            <ul>
+              <li><a href="#accueil">Accueil</a></li>
+              <li><a href="#expertises">Expertises</a></li>
+              <li><a href="#honoraires">Honoraires</a></li>
+              <li><a href="#blog">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Ressources</h4>
+            <ul>
+              <li><a href="#politique-confidentialite">Politique de confidentialité</a></li>
+              <li><a href="#">Mentions légales</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fas fa-envelope"></i> contact@cabinet-juridique.fr</li>
+              <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Cabinet Juridique Sami Mokadmi. Tous droits réservés.</p>
+        <p>Barreau de Paris · RPVA · SIRET 000 000 000 00000</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu mobile
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const navLinks = document.querySelectorAll('.mobile-menu a');
+
+      mobileMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('active');
+      });
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.remove('active');
+        });
+      });
+
+      // FAQ Accordion
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+          const faqItem = this.parentElement;
+          const isActive = faqItem.classList.contains('active');
+
+          faqQuestions.forEach(q => {
+            q.parentElement.classList.remove('active');
+          });
+
+          if (!isActive) {
+            faqItem.classList.add('active');
+          }
+        });
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
